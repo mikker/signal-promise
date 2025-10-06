@@ -3,8 +3,6 @@
   "version": "1.0.3",
   "description": "Simple wait/notify promise with optional max wait time",
   "main": "index.js",
-  "dependencies": {},
-  "devDependencies": {},
   "repository": {
     "type": "git",
     "url": "https://github.com/mafintosh/signal-promise.git"
@@ -14,5 +12,13 @@
   "bugs": {
     "url": "https://github.com/mafintosh/signal-promise/issues"
   },
-  "homepage": "https://github.com/mafintosh/signal-promise"
+  "homepage": "https://github.com/mafintosh/signal-promise",
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "prettier-config-holepunch": "^1.0.0"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "prettier --check ."
+  }
 }
