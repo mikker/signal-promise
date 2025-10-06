@@ -8,7 +8,7 @@ npm install signal-promise
 
 ## Usage
 
-``` js
+```js
 const Signal = require('signal-promise')
 
 const input = new Signal()

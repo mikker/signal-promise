@@ -1,5 +1,5 @@
 module.exports = class Signal {
-  constructor () {
+  constructor() {
     this._resolve = null
     this._reject = null
     this._promise = null
@@ -9,7 +9,7 @@ module.exports = class Signal {
     this._timers = new Set()
   }
 
-  wait (max) {
+  wait(max) {
     if (!this._promise) {
       this._promise = new Promise(this._bind)
       this._promise.then(this._onsuccess).catch(this._onerror)
@@ -18,7 +18,7 @@ module.exports = class Signal {
     return this._promise
   }
 
-  _sleep (max) {
+  _sleep(max) {
     const s = new Promise((resolve, reject) => {
       const done = () => {
         this._timers.delete(state)
@@ -32,7 +32,7 @@ module.exports = class Signal {
     return s
   }
 
-  notify (err) {
+  notify(err) {
     if (!this._promise) return
     const resolve = this._resolve
     const reject = this._reject
@@ -42,7 +42,7 @@ module.exports = class Signal {
   }
 }
 
-function clear (err) {
+function clear(err) {
   for (const { id, resolve, reject } of this._timers) {
     clearTimeout(id)
     if (err) reject(err)
@@ -51,7 +51,7 @@ function clear (err) {
   this._timers.clear()
 }
 
-function bind (resolve, reject) {
+function bind(resolve, reject) {
   this._resolve = resolve
   this._reject = reject
 }

@@ -4,7 +4,7 @@ const s = new Signal()
 
 main().catch(console.error)
 
-async function main () {
+async function main() {
   while (await s.wait(2000)) {
     console.log('nu!')
   }
